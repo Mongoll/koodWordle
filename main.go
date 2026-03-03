@@ -3,6 +3,9 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"koodwordle/game"
+	"koodwordle/io"
+	"koodwordle/model"
 	"os"
 	"strconv"
 	"strings"
@@ -29,7 +32,7 @@ func main() {
 		return
 	}
 	// Load the word list and select the secret word based on the provider index
-	words, err := loadWords("wordle-words.txt")
+	words, err := game.LoadWords("wordle-words.txt")
 	if err != nil || index >= len(words) {
 		fmt.Println("Error loading word list.")
 		return
@@ -48,7 +51,7 @@ func main() {
 	// Initialize variables to track attempts, game status, and remaining letters
 	attempts := 0
 	won := false
-	remainingLetters := initAlphabet()
+	remainingLetters := io.InitAlphabet()
 	// Main game loop that continues until the player runs out of attempts or guesses the word
 	for attempts < MaxAttempts {
 		fmt.Println("Enter your guess:")
@@ -63,7 +66,7 @@ func main() {
 		// Increment the attempt count and generate feedback based on the player's guess
 		attempts++
 
-		feedback, updatedLetters := generateFeedback(secret, guess, remainingLetters)
+		feedback, updatedLetters := model.GenerateFeedback(secret, guess, remainingLetters)
 		remainingLetters = updatedLetters
 
 		fmt.Println("Feedback:", feedback)
@@ -82,11 +85,11 @@ func main() {
 		fmt.Println("Congratulations! You guessed the word!")
 	}
 	// Save the player's status and ask if they want to see their stats
-	saveStats(username, secret, attempts, won)
+	model.SaveStats(username, secret, attempts, won)
 
 	fmt.Println("Do you want to see your stats? (yes/no):")
 	if scanner.Scan() && strings.ToLower(scanner.Text()) == "yes" {
-		showStats(username)
+		model.ShowStats(username)
 	}
 
 	fmt.Println("Press Enter to exit...")

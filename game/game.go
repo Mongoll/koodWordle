@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"os"
 )
-func loadWords(filename string) ([]string, error) {
+func LoadWords(filename string) ([]string, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err

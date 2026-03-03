@@ -5,7 +5,7 @@ import (
 )
 
 
-func initAlphabet() []string {
+func InitAlphabet() []string {
 	letters := []string{}
 	for ch := 'A'; ch <= 'Z'; ch++ {
 		letters = append(letters, string(ch))
@@ -13,7 +13,7 @@ func initAlphabet() []string {
 	return letters
 }
 
-func removeLetter(letters *[]string, ch rune) {
+func RemoveLetter(letters *[]string, ch rune) {
 	upper := strings.ToUpper(string(ch))
 	for i, l := range *letters {
 		if l == upper {
