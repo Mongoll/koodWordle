@@ -28,6 +28,8 @@ func main() {
 		fmt.Println("Press Enter to exit...")
 		fmt.Scanln()
 		return
+	} else {
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 	}
 
 	var username string
