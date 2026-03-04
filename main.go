@@ -11,9 +11,7 @@ import (
 func main() {
 	words, err := io.LoadWords("wordle-words.txt")
 	if err != nil || len(words) == 0 {
-		fmt.Println("Word list file not found.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+
 		return
 	}
 
