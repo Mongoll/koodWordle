@@ -9,9 +9,6 @@ import (
 )
 
 func main() {
-	var username string
-	fmt.Print("Enter your username: ")
-	fmt.Scanln(&username)
 	words, err := io.LoadWords("wordle-words.txt")
 	if err != nil || len(words) == 0 {
 		fmt.Println("Word list file not found.")
@@ -32,7 +29,9 @@ func main() {
 		return
 	}
 
-	
+	var username string
+	fmt.Println("Enter your username: ")
+	fmt.Scanln(&username)
 
 	if index < 0 || index >= len(words) {
 		fmt.Println("Invalid word number.")
