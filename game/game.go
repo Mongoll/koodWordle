@@ -32,8 +32,23 @@ func StartGame(secretWord, username string) {
 			break // Ctrl+D
 		}
 		guess := strings.ToLower(scanner.Text())
-		if len(guess) != 5 {
-			fmt.Println("Guess must be 5 letters.")
+		if len(guess) != len(secretWord) {
+			fmt.Printf("Your guess must be %d letters.\n", len(secretWord))
+			fmt.Print("Enter your guess: ")
+			continue
+		}
+
+		// check if guess contains only lowercase letters
+		valid := true
+		for _, r := range guess {
+			if r < 'a' || r > 'z' {
+				valid = false
+				break
+			}
+		}
+		if !valid {
+			fmt.Println("Your guess must only contain lowercase letters.")
+			fmt.Print("Enter your guess: ")
 			continue
 		}
 
@@ -76,7 +91,7 @@ func GenerateFeedback(secret, guess string) string {
 	feedback := make([]string, 5)
 	used := make([]bool, 5)
 
-	// Сначала пометим зеленые (правильная позиция)
+	// first pass for green lettwrs
 	for i := 0; i < 5; i++ {
 		if guess[i] == secret[i] {
 			feedback[i] = Green + strings.ToUpper(string(guess[i])) + Reset
@@ -84,7 +99,7 @@ func GenerateFeedback(secret, guess string) string {
 		}
 	}
 
-	// Затем желтые и белые
+	// and second pass for yellow and white letters
 	for i := 0; i < 5; i++ {
 		if feedback[i] != "" {
 			continue
