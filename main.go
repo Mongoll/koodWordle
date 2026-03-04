@@ -21,20 +21,16 @@ func main() {
 		fmt.Println("Please provide a number as command line argument")
 		return
 	}
-	
-	var username string
-	fmt.Print("Enter your username: ")
-	fmt.Scanln(&username)
-
-	
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil || index < 0 || index >= len(words) {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
+
+	var username string
+	fmt.Print("Enter your username: ")
+	fmt.Scanln(&username)
 
 	secretWord := words[index]
 
