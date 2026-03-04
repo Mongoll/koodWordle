@@ -68,7 +68,7 @@ func StartGame(secretWord, username string, wordList []string) {
 
 		fmt.Println("Feedback:", feedback)
 		printRemainingLetters(remainingLetters)
-		fmt.Printf("Attempts remaining: %d\n", MaxAttempts-attempts)
+		fmt.Printf("Attempts remaining:  %d\n", MaxAttempts-attempts)
 
 		if guess == secretWord {
 			fmt.Println("Congratulations! You guessed the word.")
