@@ -76,7 +76,7 @@ func StartGame(secretWord, username string, wordList []string) {
 			break
 		}
 
-		fmt.Println("Enter your guess: ")
+		fmt.Print("Enter your guess: ")
 	}
 
 	if !win {
