@@ -18,7 +18,7 @@ func main() {
 	}
 
 	var username string
-	fmt.Print("Enter your username: ")
+	fmt.Println("Enter your username: ")
 	fmt.Scanln(&username)
 
 	if len(os.Args) != 2 {
