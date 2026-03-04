@@ -9,22 +9,14 @@ import (
 )
 
 func main() {
-	var username string
-	fmt.Print("Enter your username: ")
-	fmt.Scanln(&username)
-
 	if len(os.Args) != 2 {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+		fmt.Println("Please provide a number as command line argument")
 		return
 	}
 
 	index, err := strconv.Atoi(os.Args[1])
-	if err != nil {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+	if err != nil || index < 0 {
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
 
@@ -36,18 +28,20 @@ func main() {
 		return
 	}
 
-	if index < 0 || index >= len(words) {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+	if index >= len(words) {
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
+
+	// Всё прошло — спрашиваем имя пользователя
+	var username string
+	fmt.Print("Enter your username: ")
+	fmt.Scanln(&username)
 
 	secretWord := words[index]
 
 	fmt.Println("Welcome to Wordle! Guess the 5-letter word.")
-fmt.Print("Enter your guess: ")
+	fmt.Print("Enter your guess: ")
 
-	// Run the game
 	game.StartGame(secretWord, username)
 }
