@@ -35,7 +35,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		// Проверка длины
 		if len(guess) != len(secretWord) {
 			fmt.Printf("Your guess must be exactly %d letters long.\n", len(secretWord))
-			fmt.Print("Enter your guess: ")
+			fmt.Print("Enter your guess:")
 			continue
 		}
 
@@ -56,7 +56,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		// Слово должно быть в словаре
 		if !isInWordList(guess, wordList) {
 			fmt.Println("Word not in list. Please enter a valid word.")
-			fmt.Print("Enter your guess: ")
+			fmt.Print("Enter your guess:")
 			continue
 		}
 
@@ -76,7 +76,7 @@ func StartGame(secretWord, username string, wordList []string) {
 			break
 		}
 
-		fmt.Println("Enter your guess: ")
+		fmt.Println("Enter your guess:")
 	}
 
 	if !win {
