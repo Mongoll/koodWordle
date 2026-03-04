@@ -32,7 +32,6 @@ func main() {
 	fmt.Print("Enter your username: ")
 	n, err := fmt.Scanln(&username)
 	if n == 0 || err != nil {
-    // EOF или пустой ввод — ничего не выводим, просто выходим
     	return
 	}
 
