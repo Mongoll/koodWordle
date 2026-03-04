@@ -30,9 +30,7 @@ func main() {
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil || index < 0 || index >= len(words) {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
-		fmt.Scanln()
+		fmt.Println("Please provide a number as command line argument")
 		return
 	}
 
