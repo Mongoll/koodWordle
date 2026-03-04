@@ -33,9 +33,9 @@ Players can track their stats across games, including games played, games won, a
 1. The secret word is always **5 letters long**.
 2. The player has **6 attempts** to guess the word.
 3. After each guess:
-   - Correct letters in the correct position are shown in <span style="color:green; background-color:black">   **green**   </span>.
-   - Correct letters in the wrong position are shown in <span style="color:yellow; background-color:black">   **yellow**   </span>.
-   - Incorrect letters are shown in <span style="color:white; background-color:black">   **white**   </span>.
+   - Correct letters in the correct position are shown in <span style="color:green; background-color:black">**green**</span>.
+   - Correct letters in the wrong position are shown in <span style="color:yellow; background-color:black">___**yellow**___</span>.
+   - Incorrect letters are shown in <span style="color:white; background-color:black">___**white**___</span>.
 4. The game displays:
    - Feedback for the current guess
    - Remaining letters (A-Z) that have not been guessed incorrectly
