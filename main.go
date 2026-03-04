@@ -43,7 +43,7 @@ func main() {
 	secretWord := words[index]
 
 	fmt.Println("Welcome to Wordle! Guess the 5-letter word.")
-	fmt.Print("Enter your guess: ")
+	fmt.Print("Enter your guess:")
 
 	game.StartGame(secretWord, username, words)
 }
