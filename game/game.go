@@ -92,11 +92,9 @@ func StartGame(secretWord, username string, wordList []string) {
 		answer := strings.ToLower(strings.TrimSpace(scanner.Text()))
 		if answer == "yes" {
 			ShowStats(username)
-			fmt.Println("Press Enter to exit...")
-			scanner.Scan()
-		}else{
-			return
 		}
+		fmt.Println("Press Enter to exit...")
+			scanner.Scan()
 	}	
 }
 
