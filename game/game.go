@@ -94,6 +94,8 @@ func StartGame(secretWord, username string, wordList []string) {
 			ShowStats(username)
 			fmt.Println("Press Enter to exit...")
 			scanner.Scan()
+		}else{
+			return
 		}
 	}	
 }
