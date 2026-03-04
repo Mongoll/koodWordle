@@ -17,6 +17,10 @@ func main() {
 		return
 	}
 
+	var username string
+	fmt.Print("Enter your username: ")
+	fmt.Scanln(&username)
+
 	if len(os.Args) != 2 {
 		fmt.Println("Please provide a number as command line argument")
 		return
@@ -28,10 +32,6 @@ func main() {
 		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
-
-	var username string
-	fmt.Println("Enter your username: ")
-	fmt.Scanln(&username)
 
 	if index < 0 || index >= len(words) {
 		fmt.Println("Invalid word number.")
