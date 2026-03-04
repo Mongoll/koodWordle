@@ -20,9 +20,9 @@ A command-line implementation of the popular **Wordle** game written in Go. The 
 
 The goal of this project is to create a fully functional Wordle clone that runs in the terminal. The game provides feedback on guesses using ANSI color codes:
 
-- **Green**: Correct letter in the correct position
-- **Yellow**: Correct letter in the wrong position
-- **White**: Incorrect letter
+- <span style="color:green; background-color:black">**Green**</span>: Correct letter in the correct position
+- <span style="color:yellow; background-color:black">**Yellow**</span>: Correct letter in the wrong position
+- <span style="color:white; background-color:black">**White**</span>: Incorrect letter
 
 Players can track their stats across games, including games played, games won, and average attempts per game.
 
@@ -34,8 +34,8 @@ Players can track their stats across games, including games played, games won, a
 2. The player has **6 attempts** to guess the word.
 3. After each guess:
    - Correct letters in the correct position are shown in <span style="color:green; background-color:black">**green**</span>.
-   - Correct letters in the wrong position are shown in <span style="color:yellow; background-color:black">___**yellow**___</span>.
-   - Incorrect letters are shown in <span style="color:white; background-color:black">___**white**___</span>.
+   - Correct letters in the wrong position are shown in <span style="color:yellow; background-color:black">**yellow**</span>.
+   - Incorrect letters are shown in <span style="color:white; background-color:black">**white**</span>.
 4. The game displays:
    - Feedback for the current guess
    - Remaining letters (A-Z) that have not been guessed incorrectly
