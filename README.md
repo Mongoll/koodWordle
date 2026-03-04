@@ -33,9 +33,9 @@ Players can track their stats across games, including games played, games won, a
 1. The secret word is always **5 letters long**.
 2. The player has **6 attempts** to guess the word.
 3. After each guess:
-   - Correct letters in the correct position are shown in **green**.
-   - Correct letters in the wrong position are shown in **yellow**.
-   - Incorrect letters are shown in **white**.
+   - Correct letters in the correct position are shown in <span style="color:green; background-color:black">**green**</span>.
+   - Correct letters in the wrong position are shown in <span style="color:yellow; background-color:black">**yellow**</span>.
+   - Incorrect letters are shown in <span style="color:white; background-color:black">**white**</span>.
 4. The game displays:
    - Feedback for the current guess
    - Remaining letters (A-Z) that have not been guessed incorrectly
@@ -130,7 +130,7 @@ git clone <repo-url>
 cd koodWordle
 ```
 
-2. Ensure wordle-words.txt is placed in the project root.
+2. Ensure wordle-words.txt is placed in the project root. Can be found [HERE](https://gist.github.com/dracos/dd0668f281e685bad51479e5acaadb93)
 
 3. Run the game with the index of the secret word:
 
