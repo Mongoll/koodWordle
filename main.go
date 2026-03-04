@@ -30,7 +30,11 @@ func main() {
 	}
 	var username string
 	fmt.Print("Enter your username: ")
-	fmt.Scanln(&username)
+	n, err := fmt.Scanln(&username)
+	if n == 0 || err != nil {
+    // EOF или пустой ввод — ничего не выводим, просто выходим
+    	return
+	}
 
 	if index < 0 || index >= len(words) {
 		fmt.Println("Invalid word number.")
