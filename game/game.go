@@ -9,36 +9,37 @@ import (
 )
 
 const (
-	Green  = "\u001B[32m"
-	Yellow = "\u001B[33m"
-	White  = "\u001B[37m"
-	Reset  = "\u001B[0m"
+	Green       = "\u001B[32m"
+	Yellow      = "\u001B[33m"
+	White       = "\u001B[37m"
+	Reset       = "\u001B[0m"
 	MaxAttempts = 6
 )
 
-func StartGame(secretWord, username string) {
+func StartGame(secretWord, username string, wordList []string) {
+	scanner := bufio.NewScanner(os.Stdin)
 	attempts := 0
-	remainingLetters := map[rune]bool{}
+
+	remainingLetters := make(map[rune]bool)
 	for ch := 'A'; ch <= 'Z'; ch++ {
 		remainingLetters[ch] = true
 	}
 
-	scanner := bufio.NewScanner(os.Stdin)
 	win := false
-
 	for attempts < MaxAttempts {
-		fmt.Print("Enter your guess: ")
 		if !scanner.Scan() {
-			break // Ctrl+D
+			break
 		}
-		guess := strings.ToLower(scanner.Text())
+		guess := strings.ToLower(strings.TrimSpace(scanner.Text()))
+
+		// Проверка длины
 		if len(guess) != len(secretWord) {
 			fmt.Printf("Your guess must be %d letters.\n", len(secretWord))
 			fmt.Print("Enter your guess: ")
 			continue
 		}
 
-		// check if guess contains only lowercase letters
+		// Только строчные буквы
 		valid := true
 		for _, r := range guess {
 			if r < 'a' || r > 'z' {
@@ -52,7 +53,16 @@ func StartGame(secretWord, username string) {
 			continue
 		}
 
+		// Слово должно быть в словаре
+		if !isInWordList(guess, wordList) {
+			fmt.Println("Word not in list.")
+			fmt.Print("Enter your guess: ")
+			continue
+		}
+
+		// Валидная догадка — увеличиваем попытку
 		attempts++
+
 		feedback := GenerateFeedback(secretWord, guess)
 		UpdateRemainingLetters(remainingLetters, guess, secretWord)
 
@@ -65,47 +75,53 @@ func StartGame(secretWord, username string) {
 			win = true
 			break
 		}
+
+		fmt.Print("Enter your guess: ")
 	}
 
 	if !win {
 		fmt.Printf("Game over! The word was: %s\n", strings.ToUpper(secretWord))
 	}
 
-	// save stats
 	io.SaveStats(username, secretWord, attempts, win)
 
-	// Question to show stats
 	fmt.Print("Do you want to see your stats? (yes/no): ")
-	if !scanner.Scan() {
-		return
+	if scanner.Scan() {
+		answer := strings.ToLower(strings.TrimSpace(scanner.Text()))
+		if answer == "yes" {
+			ShowStats(username)
+		}
 	}
-	answer := strings.ToLower(scanner.Text())
-	if answer == "yes" {
-		ShowStats(username)
+}
+
+func isInWordList(word string, wordList []string) bool {
+	for _, w := range wordList {
+		if word == w {
+			return true
+		}
 	}
-	fmt.Println("Press Enter to exit...")
-	scanner.Scan()
+	return false
 }
 
 func GenerateFeedback(secret, guess string) string {
-	feedback := make([]string, 5)
-	used := make([]bool, 5)
+	feedback := make([]string, len(secret))
+	used := make([]bool, len(secret))
 
-	// first pass for green lettwrs
-	for i := 0; i < 5; i++ {
+	// Зеленые
+	for i := 0; i < len(secret); i++ {
 		if guess[i] == secret[i] {
 			feedback[i] = Green + strings.ToUpper(string(guess[i])) + Reset
 			used[i] = true
 		}
 	}
 
-	// and second pass for yellow and white letters
-	for i := 0; i < 5; i++ {
+	// Желтые и белые
+	for i := 0; i < len(secret); i++ {
 		if feedback[i] != "" {
 			continue
 		}
 		found := false
-		for j := 0; j < 5; j++ {
+		for j := 0; j < len(secret); j++ {
 			if !used[j] && guess[i] == secret[j] {
 				found = true
 				used[j] = true
@@ -125,8 +141,6 @@ func GenerateFeedback(secret, guess string) string {
 func UpdateRemainingLetters(remaining map[rune]bool, guess, secret string) {
 	for _, r := range guess {
 		letter := rune(strings.ToUpper(string(r))[0])
-
-		// if letter is not in the secret word, remove it from remaining letters
 		if !strings.ContainsRune(secret, r) {
 			delete(remaining, letter)
 		}
