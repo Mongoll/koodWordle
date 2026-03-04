@@ -76,11 +76,13 @@ func StartGame(secretWord, username string, wordList []string) {
 		printRemainingLetters(remainingLetters)
 		fmt.Printf("Attempts remaining:  %d\n", MaxAttempts-attempts)
 
-		fmt.Print("Enter your guess:  ")
+		if attempts < MaxAttempts {
+    		fmt.Print("Enter your guess:  ")
+	}
 	}
 
 	if !win {
-		fmt.Printf("Game over! The word was: %s\n", strings.ToUpper(secretWord))
+		fmt.Printf("Game over. The correct word was: %s\n", secretWord)
 	}
 
 	io.SaveStats(username, secretWord, attempts, win)
