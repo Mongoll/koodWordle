@@ -64,7 +64,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		attempts++
 
 		if guess == secretWord {
-			fmt.Println("Congratulations! You guessed the word.")
+			fmt.Println("Congratulations! You've guessed the word correctly.")
 			win = true
 			break
 		}
