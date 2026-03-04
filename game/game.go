@@ -154,7 +154,7 @@ func printRemainingLetters(remaining map[rune]bool) {
 			letters = append(letters, string(ch))
 		}
 	}
-	fmt.Println("Remaining letters:", strings.Join(letters, " "))
+	fmt.Println("Remaining letters:", strings.Join(letters, " ")+" ")
 }
 
 func ShowStats(username string) {
