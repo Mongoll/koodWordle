@@ -49,7 +49,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		}
 		if !valid {
 			fmt.Println("Your guess must only contain lowercase letters.")
-			fmt.Println("Enter your guess: ")
+			fmt.Print("Enter your guess: ")
 			continue
 		}
 
