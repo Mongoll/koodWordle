@@ -39,7 +39,6 @@ func main() {
 	var username string
 	fmt.Print("Enter your username: ")
 	fmt.Scanln(&username)
-
 	fmt.Printf("Welcome to Wordle!\nGuess the 5-letter word.\n")
 
 	// Run the game
