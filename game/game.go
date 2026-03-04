@@ -35,7 +35,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		// Проверка длины
 		if len(guess) != len(secretWord) {
 			fmt.Printf("Your guess must be exactly %d letters long.\n", len(secretWord))
-			fmt.Println("Enter your guess: ")
+			fmt.Print("Enter your guess: ")
 			continue
 		}
 
@@ -49,7 +49,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		}
 		if !valid {
 			fmt.Println("Your guess must only contain lowercase letters.")
-			fmt.Print("Enter your guess: ")
+			fmt.Println("Enter your guess: ")
 			continue
 		}
 
