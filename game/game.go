@@ -63,18 +63,18 @@ func StartGame(secretWord, username string, wordList []string) {
 		// Валидная догадка — увеличиваем попытку
 		attempts++
 
+		if guess == secretWord {
+			fmt.Println("Congratulations! You guessed the word.")
+			win = true
+			break
+		}
+
 		feedback := GenerateFeedback(secretWord, guess)
 		UpdateRemainingLetters(remainingLetters, guess, secretWord)
 
 		fmt.Println("Feedback:", feedback)
 		printRemainingLetters(remainingLetters)
 		fmt.Printf("Attempts remaining:  %d\n", MaxAttempts-attempts)
-
-		if guess == secretWord {
-			fmt.Println("Congratulations! You guessed the word.")
-			win = true
-			break
-		}
 
 		fmt.Print("Enter your guess:  ")
 	}
