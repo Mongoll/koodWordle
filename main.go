@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"koodwordle/game"
-	"koodwordle/io"
+	"koodWordle/game"
+	"koodWordle/io"
 	"os"
 	"strconv"
 )

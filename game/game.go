@@ -3,7 +3,7 @@ package game
 import (
 	"bufio"
 	"fmt"
-	"koodwordle/io"
+	"koodWordle/io"
 	"os"
 	"strings"
 )

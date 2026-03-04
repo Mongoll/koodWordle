@@ -1,3 +1,3 @@
-module koodwordle
+module koodWordle
 
 go 1.18
