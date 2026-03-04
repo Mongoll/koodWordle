@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"koodWordle/game"
 	"koodWordle/io"
@@ -28,9 +29,13 @@ func main() {
 		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
-	var username string
 	fmt.Print("Enter your username: ")
-	fmt.Scanln(&username)
+	scanner := bufio.NewScanner(os.Stdin)
+	if !scanner.Scan() {
+		// EOF или ошибка — просто завершаем программу
+		return
+	}
+	username := scanner.Text()
 
 	if index < 0 || index >= len(words) {
 		fmt.Println("Invalid word number.")
