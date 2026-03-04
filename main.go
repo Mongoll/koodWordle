@@ -24,7 +24,9 @@ func main() {
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil || index < 0 || index >= len(words) {
-		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
+		fmt.Println("Invalid word number.")
+		fmt.Println("Press Enter to exit...")
+		fmt.Scanln()
 		return
 	}
 
