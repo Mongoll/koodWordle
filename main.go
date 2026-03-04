@@ -17,14 +17,16 @@ func main() {
 		return
 	}
 
-	var username string
-	fmt.Println("Enter your username: ")
-	fmt.Scanln(&username)
-
 	if len(os.Args) != 2 {
 		fmt.Println("Please provide a number as command line argument")
 		return
 	}
+	
+	var username string
+	fmt.Print("Enter your username: ")
+	fmt.Scanln(&username)
+
+	
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil || index < 0 || index >= len(words) {
