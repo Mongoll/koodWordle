@@ -36,7 +36,7 @@ func StartGame(secretWord, username string, wordList []string) {
 		if len(guess) != len(secretWord) {
 			fmt.Printf("Your guess must be exactly %d letters long.\n", len(secretWord))
 			fmt.Print("Enter your guess: ")
-			continue
+			
 		}
 
 		// Только строчные буквы
@@ -49,15 +49,15 @@ func StartGame(secretWord, username string, wordList []string) {
 		}
 		if !valid {
 			fmt.Println("Your guess must only contain lowercase letters.")
-			fmt.Println("Enter your guess: ")
-			continue
+			fmt.Print("Enter your guess: ")
+			
 		}
 
 		// Слово должно быть в словаре
 		if !isInWordList(guess, wordList) {
 			fmt.Println("Word not in list. Please enter a valid word.")
 			fmt.Print("Enter your guess: ")
-			continue
+			
 		}
 
 		// Валидная догадка — увеличиваем попытку
