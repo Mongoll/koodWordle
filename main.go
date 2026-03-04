@@ -11,13 +11,13 @@ import (
 func main() {
 	// Check comand-line arguments
 	if len(os.Args) != 2 {
-		fmt.Println("Usage: go run . <word-index>")
+		fmt.Println("Please provide a number as command line argument")
 		return
 	}
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil {
-		fmt.Println("Invalid argument. Must be a number.")
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
 		return
 	}
 
@@ -29,7 +29,7 @@ func main() {
 	}
 
 	if index < 0 || index >= len(words) {
-		fmt.Println("Word index out of range.")
+		fmt.Println("Invalid word number.")
 		return
 	}
 
@@ -39,7 +39,7 @@ func main() {
 	var username string
 	fmt.Print("Enter your username: ")
 	fmt.Scanln(&username)
-	fmt.Printf("Welcome to Wordle!\nGuess the 5-letter word.\n")
+	fmt.Printf("Welcome to Wordle!Guess the 5-letter word.")
 
 	// Run the game
 	game.StartGame(secretWord, username)
