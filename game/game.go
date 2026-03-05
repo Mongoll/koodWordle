@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"koodWordle/io"
+	"koodWordle/messages"
 	"os"
 	"strings"
 )
@@ -35,8 +36,8 @@ func StartGame(secretWord, username string, wordList []string) {
 		
 		// Validate guess
 		if len(guess) != len(secretWord) {
-			fmt.Printf("Your guess must be exactly %d letters long.\n", len(secretWord))
-			fmt.Print("Enter your guess:  ")
+			fmt.Printf(messages.GuessLengthError+"\n", len(secretWord))
+			fmt.Print(messages.EnterGuess)
 			continue
 		}
 
@@ -51,15 +52,15 @@ func StartGame(secretWord, username string, wordList []string) {
 
 		// If guess is not valid, prompt user again
 		if !valid {
-			fmt.Println("Your guess must only contain lowercase letters.")
-			fmt.Print("Enter your guess:  ")
+			fmt.Println(messages.GuessLettersError)
+			fmt.Print(messages.EnterGuess)
 			continue
 		}
 
 		// Check if guess is in the word list
 		if !isInWordList(guess, wordList) {
-			fmt.Println("Word not in list. Please enter a valid word.")
-			fmt.Print("Enter your guess:  ")
+			fmt.Println(messages.GuessNotInList)
+			fmt.Print(messages.EnterGuess)
 			continue
 		}
 
@@ -68,7 +69,7 @@ func StartGame(secretWord, username string, wordList []string) {
 
 		// Check for win condition
 		if guess == secretWord {
-			fmt.Println("Congratulations! You've guessed the word correctly.")
+			fmt.Println(messages.Congrats)
 			win = true
 			break
 		}
@@ -79,28 +80,28 @@ func StartGame(secretWord, username string, wordList []string) {
 
 		fmt.Println("Feedback:", feedback)
 		printRemainingLetters(remainingLetters)
-		fmt.Printf("Attempts remaining:  %d\n", MaxAttempts-attempts)
+		fmt.Printf(messages.AttemptsRemaining+"\n", MaxAttempts-attempts)
 
 		// Prompt for next guess if attempts are still available
 		if attempts < MaxAttempts {
-    		fmt.Print("Enter your guess:  ")
+    		fmt.Print(messages.EnterGuess)
 		}
 	}
 
 	// If user has used all attempts without winning, reveal the secret word
 	if !win {
-		fmt.Printf("Game over. The correct word was: %s\n", secretWord)
+		fmt.Printf(messages.GameOver+"\n", secretWord)
 	}
 
 	io.SaveStats(username, secretWord, attempts, win)
 
-	fmt.Print("Do you want to see your stats? (yes/no): ")
+	fmt.Print(messages.AskShowStats)
 	if scanner.Scan() {
 		answer := strings.ToLower(strings.TrimSpace(scanner.Text()))
 		if answer == "yes" {
 			ShowStats(username)
 		}
-		fmt.Println("Press Enter to exit...")
+		fmt.Println(messages.PressEnterExit)
 			scanner.Scan()
 	}	
 }
@@ -168,13 +169,13 @@ func printRemainingLetters(remaining map[rune]bool) {
 			letters = append(letters, string(ch))
 		}
 	}
-	fmt.Println("Remaining letters:", strings.Join(letters, " ")+" ")
+	fmt.Println(messages.RemainLettersHeader, strings.Join(letters, " ")+" ")
 }
 
 func ShowStats(username string) {
 	gamesPlayed, gamesWon, avg := io.LoadUserStats(username)
-	fmt.Printf("Stats for %s:\n", username)
-	fmt.Printf("Games played: %d\n", gamesPlayed)
-	fmt.Printf("Games won: %d\n", gamesWon)
-	fmt.Printf("Average attempts per game: %.2f\n", avg)
+	fmt.Printf(messages.StatsHeader+"\n", username)
+	fmt.Printf(messages.GamesPlayed+"\n", gamesPlayed)
+	fmt.Printf(messages.GamesWon+"\n", gamesWon)
+	fmt.Printf(messages.AvgAttempts+"\n", avg)
 }

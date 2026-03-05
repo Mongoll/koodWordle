@@ -116,7 +116,9 @@ koodWordle
 ├── game/             // Game logic and mechanics
 │   └── game.go       // Core game functionality and feedback generation
 ├── io/               // Input/output operations
-│   └── io.go         // File handling for words and statistics
+│   └── io.go
+├── messages/         // Operations with text
+│   └── messages.go   // File store all text messages for user
 └── model/            // Data structures
     └── user.go       // User entity and statistics tracking
 ```

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"koodWordle/game"
 	"koodWordle/io"
+	"koodWordle/messages"
 	"os"
 	"strconv"
 )
@@ -11,41 +12,41 @@ import (
 func main() {
 	words, err := io.LoadWords("wordle-words.txt")
 	if err != nil || len(words) == 0 {
-		fmt.Println("Word list file not found.")
-		fmt.Println("Press Enter to exit...")
+		fmt.Println(messages.WordListNotFound)
+		fmt.Println(messages.PressEnterExit)
 		fmt.Scanln()
 		return
 	}
 
 	if len(os.Args) != 2 {
-		fmt.Println("Please provide a number as command line argument")
+		fmt.Println(messages.MissingArgument)
 		return
 	}
 
 	index, err := strconv.Atoi(os.Args[1])
 	
 	if err != nil {
-		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
+		fmt.Println(messages.InvalidArgument)
 		return
 	}
 	var username string
-	fmt.Print("Enter your username: ")
+	fmt.Print(messages.EnterUsername)
 	n, err := fmt.Scanln(&username)
 	if n == 0 || err != nil {
     	return
 	}
 
 	if index < 0 || index >= len(words) {
-		fmt.Println("Invalid word number.")
-		fmt.Println("Press Enter to exit...")
+		fmt.Println(messages.InvalidWordNum)
+		fmt.Println(messages.PressEnterExit)
 		fmt.Scanln()
 		return
 	}
 
 	secretWord := words[index]
 
-	fmt.Println("Welcome to Wordle! Guess the 5-letter word.")
-	fmt.Print("Enter your guess:  ")
+	fmt.Println(messages.WelcomeMessage)
+	fmt.Print(messages.EnterGuess)
 
 	game.StartGame(secretWord, username, words)
 }
